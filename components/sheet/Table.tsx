@@ -134,7 +134,16 @@ const Table = ({ id }: TableProps) => {
 									<td className="text-center p-2 text-rose-500 font-medium">
 										{formatINR(entry.fees)}
 									</td>
-									<td className="text-center p-2 text-green-400 font-medium">
+									<td
+										className={`text-center p-2 font-medium ${
+											entry.returnAmount -
+												entry.investedAmount -
+												entry.fees <
+											0
+												? "text-rose-500"
+												: "text-green-400"
+										}`}
+									>
 										{formatINR(
 											entry.returnAmount -
 												entry.investedAmount -

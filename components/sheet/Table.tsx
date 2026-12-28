@@ -41,7 +41,7 @@ const Table = ({ id }: TableProps) => {
 	);
 
 	const { data: entries = [] } = useQuery({
-		queryKey: ["entries"],
+		queryKey: ["entries", id],
 		queryFn: () => getEntries(id),
 	});
 

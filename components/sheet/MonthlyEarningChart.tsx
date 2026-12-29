@@ -8,7 +8,6 @@ import {
 	CartesianGrid,
 	LabelList,
 	ResponsiveContainer,
-	Tooltip,
 	XAxis,
 	YAxis,
 } from "recharts";
@@ -29,10 +28,10 @@ export function MonthlyEarningChart({ sheetId }: Props) {
 	}));
 
 	return (
-		<div className="rounded-xl border p-4">
+		<div className="rounded-xl border">
 			<h2 className="mb-4 font-medium text-green-50">Monthly Earnings</h2>
 			<ResponsiveContainer width="100%" height={300}>
-				<BarChart data={chartData} margin={{ top: 24, bottom: 16 }}>
+				<BarChart data={chartData}>
 					<CartesianGrid vertical={false} strokeOpacity={0.1} />
 					<XAxis dataKey="month" tickLine={false} axisLine={false} />
 					<YAxis

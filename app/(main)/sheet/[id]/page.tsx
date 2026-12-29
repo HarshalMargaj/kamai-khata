@@ -4,7 +4,6 @@ import React, { Suspense } from "react";
 import ExpensesTable from "@/components/sheet/ExpensesTable";
 import { db } from "@/lib/db";
 import { notFound } from "next/navigation";
-import { getMonthlyEarnings } from "@/actions/earnings";
 import { MonthlyEarningChart } from "@/components/sheet/MonthlyEarningChart";
 
 interface PageProps {
@@ -15,7 +14,6 @@ interface PageProps {
 
 const SheetContent = async ({ params }: PageProps) => {
 	const { id } = await params;
-	// const data = await getMonthlyEarnings(id);
 
 	const sheet = await db.sheet.findFirst({ where: { id } });
 
